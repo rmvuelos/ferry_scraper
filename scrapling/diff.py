@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import List, Set, Dict, Any
 from datetime import datetime
 
-from .models import FerryRow, FerryStatus
+from .models import FerryRow
 
 
 @dataclass
