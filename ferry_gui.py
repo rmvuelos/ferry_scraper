@@ -34,9 +34,10 @@ class FerryScraperGUI:
         self.root.minsize(500, 400)
         
         # Initialize variables
-        self.today_var = ctk.BooleanVar(value=True)
+        self.today_var = ctk.BooleanVar(value=False)
         self.output_folder = ctk.StringVar()
         self.status_var = ctk.StringVar(value="Ready to scrape")
+        self.warning_var = ctk.StringVar()
         
         # Initialize scraper and exporter
         self.scraper = None
@@ -45,6 +46,10 @@ class FerryScraperGUI:
         # Create GUI
         self.create_widgets()
         self.setup_layout()
+        
+        # Set up file change monitoring
+        self.output_folder.trace("w", self.check_file_overwrite)
+        self.filename_entry.bind("<KeyRelease>", self.check_file_overwrite)
         
     def create_widgets(self):
         """Create all GUI widgets"""
@@ -154,6 +159,15 @@ class FerryScraperGUI:
             wraplength=400
         )
         
+        # Warning label for file overwrite
+        self.warning_text = ctk.CTkLabel(
+            self.status_frame,
+            textvariable=self.warning_var,
+            font=ctk.CTkFont(size=12),
+            text_color="orange",
+            wraplength=400
+        )
+        
         # Action buttons
         self.button_frame = ctk.CTkFrame(self.main_frame)
         self.scrape_button = ctk.CTkButton(
@@ -214,7 +228,8 @@ class FerryScraperGUI:
         self.status_frame.pack(fill="x", pady=(0, 20))
         
         self.status_label.pack(anchor="w", padx=10, pady=(10, 5))
-        self.status_text.pack(anchor="w", padx=10, pady=(0, 10))
+        self.status_text.pack(anchor="w", padx=10, pady=(0, 5))
+        self.warning_text.pack(anchor="w", padx=10, pady=(0, 10))
         
         # Button section - centered single button
         self.button_frame.pack(fill="x", pady=(0, 20))
@@ -233,6 +248,23 @@ class FerryScraperGUI:
         else:
             # Show date pickers
             self.date_frame.grid()
+            
+    def check_file_overwrite(self, *args):
+        """Check if the file will be overwritten and show warning"""
+        folder = self.output_folder.get()
+        filename = self.filename_entry.get() or "ferry_schedule.xlsx"
+        
+        if not filename.endswith('.xlsx'):
+            filename += '.xlsx'
+            
+        if folder and filename:
+            file_path = os.path.join(folder, filename)
+            if os.path.exists(file_path):
+                self.warning_var.set("⚠️  Warning: The file will be overwritten")
+            else:
+                self.warning_var.set("")
+        else:
+            self.warning_var.set("")
             
     def browse_folder(self):
         """Open folder browser dialog"""
