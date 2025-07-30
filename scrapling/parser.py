@@ -1,7 +1,8 @@
 """Main parser module for ferry schedule HTML."""
 
 import logging
-from typing import List, Optional
+from typing import List, Optional, Tuple
+from datetime import date
 from pydantic import ValidationError as PydanticValidationError
 
 from .models import FerryRow, FerryDirection
@@ -14,7 +15,8 @@ logger = logging.getLogger(__name__)
 def parse_schedule_html(
     html: str, 
     direction: Optional[FerryDirection] = None,
-    skip_errors: bool = False
+    skip_errors: bool = False,
+    date_range: Optional[Tuple[date, date]] = None
 ) -> List[FerryRow]:
     """
     Parse ferry schedule HTML into a list of FerryRow objects.
@@ -115,6 +117,12 @@ def parse_schedule_html(
                 continue
             else:
                 raise ValidationError(f"Processing error: {e}", item)
+    
+    # Filter by date range if provided
+    if date_range:
+        start_date, end_date = date_range
+        ferry_rows = [row for row in ferry_rows if start_date <= row.date <= end_date]
+        logger.info(f"Filtered to {len(ferry_rows)} rows within date range {start_date} to {end_date}")
     
     logger.info(f"Successfully parsed {len(ferry_rows)} ferry rows")
     return ferry_rows 

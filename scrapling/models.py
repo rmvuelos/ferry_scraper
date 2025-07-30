@@ -12,13 +12,6 @@ class FerryDirection(str, Enum):
     ARRIVAL = "arrival"
 
 
-class FerryStatus(str, Enum):
-    """Enumeration for ferry status values."""
-    CONFIRMED = "CONFIRMED"
-    CANCELLED = "CANCELLED"
-    ARRIVED = "ARRIVED"
-
-
 class FerryRow(BaseModel):
     """Pydantic model for a single ferry schedule row."""
     
@@ -29,7 +22,7 @@ class FerryRow(BaseModel):
     operator: str = Field(..., alias="ferry_operator")
     from_port: str = Field(..., alias="origin")
     to_port: str = Field(..., alias="destination")
-    status: FerryStatus = Field(..., alias="departure_status")
+    status: str = Field(..., alias="departure_status")
     vessel_name: str
     boarding_time: Optional[str] = None
     boarding_close_time: Optional[str] = None
