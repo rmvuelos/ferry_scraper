@@ -10,6 +10,7 @@ A lean, single-purpose HTML parser that converts ferry schedule data from *singa
 - **Zero Dependencies**: No external network calls required
 - **Type Safe**: Full type hints and Pydantic validation
 - **Well Tested**: 100% unit test coverage
+- **Modern GUI**: Beautiful CustomTkinter interface for easy data scraping
 
 ## Installation
 
@@ -22,6 +23,8 @@ pip install -e .
 ```
 
 ## Quick Start
+
+### Command Line Usage
 
 ```python
 from scrapling import parse_schedule_html
@@ -39,6 +42,45 @@ for row in rows:
     print(f"  Vessel: {row.vessel_name}")
     print(f"  Status: {row.status}")
 ```
+
+### GUI Usage
+
+For the easiest experience, use the modern GUI:
+
+```bash
+python ferry_gui.py
+```
+
+The GUI provides:
+- **Modern Dark Theme**: Beautiful dark mode interface
+- **Date Range Selection**: Choose today or custom date range
+- **Progress Tracking**: Real-time progress bar and status updates
+- **Input Validation**: Automatic validation of all inputs
+- **Preview Function**: See what will be scraped before starting
+- **Results Display**: View scraped data directly in the interface
+- **Excel Export**: Automatic export to Excel with multiple sheets
+
+## GUI Features
+
+### Timeframe Selection
+- **Today's Schedule**: Quick checkbox to scrape today's data
+- **Custom Date Range**: Use date pickers for specific ranges
+- **Smart Validation**: Prevents invalid date ranges and warns about long periods
+
+### Output Settings
+- **Folder Selection**: Browse and select output directory
+- **Custom Filename**: Choose your own filename for the Excel file
+- **Automatic Formatting**: Ensures proper file extensions
+
+### Progress Tracking
+- **Real-time Progress**: Visual progress bar during scraping
+- **Status Updates**: Live status messages
+- **Non-blocking**: GUI remains responsive during scraping
+
+### Results Display
+- **Live Logging**: See scraping progress in real-time
+- **Sample Data**: Preview of scraped data
+- **Error Handling**: Clear error messages for troubleshooting
 
 ## API Reference
 
@@ -75,7 +117,7 @@ Pydantic model representing a single ferry schedule row.
 - `operator` (str): Ferry operator name
 - `from_port` (str): Origin port code
 - `to_port` (str): Destination port code
-- `status` (FerryStatus): Trip status (CONFIRMED/CANCELLED/ARRIVED)
+- `status` (str): Trip status (CONFIRMED/CANCELLED/ARRIVED/DEPARTED)
 - `vessel_name` (str): Vessel name
 - `boarding_time` (str, optional): Boarding time
 - `boarding_close_time` (str, optional): Boarding close time
@@ -89,13 +131,6 @@ Pydantic model representing a single ferry schedule row.
 Enumeration for ferry directions:
 - `DEPARTURE`: Outbound trips
 - `ARRIVAL`: Inbound trips
-
-#### `FerryStatus`
-
-Enumeration for ferry status:
-- `CONFIRMED`: Trip is confirmed
-- `CANCELLED`: Trip is cancelled
-- `ARRIVED`: Trip has arrived
 
 ### Change Detection
 
@@ -180,10 +215,14 @@ scrapling/
 │   ├── models.py        # Pydantic data models
 │   ├── utils.py         # Utility functions
 │   ├── diff.py          # Change detection
+│   ├── scraper.py       # Web scraping functionality
+│   ├── exporter.py      # Excel export functionality
 │   └── exceptions.py    # Custom exceptions
 ├── tests/
 │   ├── test_parser.py   # Parser tests
 │   └── test_validation.py # Model validation tests
+├── ferry_gui.py         # Modern GUI application
+├── ferry_scraper.py     # Command-line scraper
 ├── pyproject.toml       # Project configuration
 ├── README.md           # This file
 └── .gitignore          # Git ignore rules
@@ -216,4 +255,8 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - Core HTML parsing functionality
 - Pydantic data validation
 - Change detection capabilities
-- Comprehensive test suite 
+- Comprehensive test suite
+- Modern CustomTkinter GUI
+- Web scraping functionality
+- Excel export with multiple sheets
+- Progress tracking and validation 

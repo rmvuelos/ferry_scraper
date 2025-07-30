@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Ferry Schedule Scraper - Executable Script
-Scrapes today's arrival and departure schedules and exports to Excel
+Ferry Schedule Scraper - Command Line Script
+Scrapes ferry schedules and exports to Excel
 """
 
 import sys

@@ -99,3 +99,20 @@ class FerryScheduleScraper:
             "departures": all_departures,
             "date_range": (today, end_date)
         } 
+
+    def scrape_custom_range(self, start_date: date, end_date: date) -> Dict[str, List[FerryRow]]:
+        """Scrape schedules for a custom date range."""
+        all_arrivals = []
+        all_departures = []
+        current_date = start_date
+        while current_date <= end_date:
+            all_arrivals.extend(self.scrape_arrivals(current_date))
+            time.sleep(1)
+            all_departures.extend(self.scrape_departures(current_date))
+            time.sleep(1)
+            current_date += timedelta(days=1)
+        return {
+            "arrivals": all_arrivals,
+            "departures": all_departures,
+            "date_range": (start_date, end_date)
+        } 
