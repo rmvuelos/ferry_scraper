@@ -1,377 +1,120 @@
 # 🚢 Ferry Schedule Scraper
 
-A comprehensive Python application that automatically scrapes ferry schedules from Singapore Cruise Centre and exports them to Excel files. The project includes both a command-line interface and a modern GUI for easy use.
+**Get ferry schedules from Singapore Cruise Centre automatically and save them to Excel files.**
 
-## 🎯 What This Project Does
+This application helps you avoid manually checking ferry schedules by automatically downloading the latest schedule information and organizing it into easy-to-read Excel files.
 
-This project solves the problem of manually checking ferry schedules by:
-- **Automatically scraping** ferry schedules from singaporecruise.com.sg
-- **Parsing and validating** schedule data with high accuracy
-- **Exporting to Excel** with organized sheets and summaries
-- **Providing multiple interfaces** (CLI, GUI) for different user preferences
+## 🎯 What This Does
 
-## 🏗️ Project Architecture
+Instead of visiting the Singapore Cruise Centre website every time you need ferry schedule information, this tool:
 
-```mermaid
-graph TB
-    subgraph "User Interfaces"
-        CLI[Command Line Interface<br/>ferry_scraper.py]
-        GUI[Graphical Interface<br/>ferry_gui.py]
-    end
-    
-    subgraph "Core Library (scrapling)"
-        SCRAPER[Web Scraper<br/>scraper.py]
-        PARSER[HTML Parser<br/>parser.py]
-        MODELS[Data Models<br/>models.py]
-        EXPORTER[Excel Exporter<br/>exporter.py]
-        UTILS[Utilities<br/>utils.py]
-    end
-    
-    subgraph "External Sources"
-        WEB[Singapore Cruise Centre<br/>singaporecruise.com.sg]
-    end
-    
-    subgraph "Output"
-        EXCEL[Excel Files<br/>.xlsx]
-    end
-    
-    CLI --> SCRAPER
-    GUI --> SCRAPER
-    SCRAPER --> WEB
-    SCRAPER --> PARSER
-    PARSER --> MODELS
-    MODELS --> EXPORTER
-    EXPORTER --> EXCEL
-    PARSER --> UTILS
-```
+- **Automatically downloads** the latest ferry schedules from the official website
+- **Organizes the data** into a clean Excel file with multiple sheets
+- **Shows both arrivals and departures** with all the details you need
+- **Works for any date** - today's schedule or any date range you choose
 
-## 📊 Data Flow Diagram
+## 🚀 How to Use (Super Simple!)
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant Interface as CLI/GUI
-    participant Scraper as FerryScheduleScraper
-    participant Website as singaporecruise.com.sg
-    participant Parser as HTML Parser
-    participant Models as FerryRow Models
-    participant Exporter as Excel Exporter
-    participant File as Excel File
-    
-    User->>Interface: Start scraping
-    Interface->>Scraper: Initialize scraper
-    Scraper->>Website: Request arrival schedules
-    Website-->>Scraper: HTML response
-    Scraper->>Website: Request departure schedules
-    Website-->>Scraper: HTML response
-    Scraper->>Parser: Parse HTML data
-    Parser->>Models: Validate & create FerryRow objects
-    Models-->>Parser: Validated data
-    Parser-->>Scraper: List of FerryRow objects
-    Scraper->>Exporter: Export to Excel
-    Exporter->>File: Create Excel file with multiple sheets
-    File-->>Exporter: File path
-    Exporter-->>Interface: Success confirmation
-    Interface-->>User: Show results
-```
+### Step 1: Double-Click and Run
+1. **Double-click** the file `run_ferry_scraper.bat`
+2. The application will automatically:
+   - Check if everything is installed correctly
+   - Install any missing components
+   - Open a user-friendly window
 
-## 📁 Project Structure
+### Step 2: Choose Your Options
+In the window that opens, you can:
+- **Select "Today's Schedule"** for the current day, OR
+- **Pick a date range** using the calendar
+- **Choose where to save** your Excel file
+- **Name your file** (or use the default name)
 
-```
-ferry_scraper/
-├── 🚀 Entry Points
-│   ├── ferry_scraper.py      # Command-line interface
-│   ├── ferry_gui.py          # Modern GUI application
-│   ├── run_ferry_scraper.bat # Windows batch script
-│   └── run_ferry_scraper.ps1 # PowerShell script
-│
-├── 📦 Core Library (scrapling/)
-│   ├── __init__.py           # Package exports
-│   ├── scraper.py            # Web scraping logic
-│   ├── parser.py             # HTML parsing & validation
-│   ├── models.py             # Pydantic data models
-│   ├── exporter.py           # Excel export functionality
-│   ├── utils.py              # Helper functions
-│   ├── diff.py               # Schedule comparison
-│   └── exceptions.py         # Custom exceptions
-│
-├── 🧪 Testing
-│   └── tests/
-│       ├── test_parser.py    # Parser tests
-│       └── test_validation.py # Model validation tests
-│
-├── 📋 Configuration
-│   ├── pyproject.toml        # Project dependencies
-│   ├── requirements.txt      # Pip requirements
-│   └── Dockerfile           # Container setup
-│
-└── 📚 Documentation
-    ├── README.md            # This file
-    └── HOW_TO_RUN.md        # Quick start guide
-```
+### Step 3: Start Scraping
+Click the **"🚀 Start Scraping"** button and watch as it:
+- Connects to the ferry website
+- Downloads the schedule data
+- Creates your Excel file
+- Shows you the results
 
-## 🚀 Quick Start
+## 📊 What You Get
 
-### Option 1: Command Line Interface
+Your Excel file will contain **4 organized sheets**:
 
-```bash
-# Install dependencies
-pip install -e .
+1. **Arrivals** - All incoming ferries
+2. **Departures** - All outgoing ferries  
+3. **All Schedules** - Combined view sorted by time
+4. **Summary** - Statistics and counts by date
 
-# Run the scraper
-python ferry_scraper.py
-```
+Each ferry entry includes:
+- Trip ID and route information
+- Departure/arrival times
+- Vessel name and operator
+- Boarding times and status
+- Any delays or cancellations
 
-### Option 2: Graphical Interface
-
-```bash
-# Install dependencies
-pip install -e .
-
-# Launch the GUI
-python ferry_gui.py
-```
-
-### Option 3: Using Scripts (Windows)
-
-```bash
-# Double-click or run:
-run_ferry_scraper.bat    # Batch script
-run_ferry_scraper.ps1    # PowerShell script
-```
-
-## 🎮 How to Use
-
-### Command Line Interface
-
-The CLI automatically scrapes today's ferry schedules and exports them to Excel:
-
-```bash
-python ferry_scraper.py
-```
-
-**Output:**
-- Creates `ferry_schedule_YYYYMMDD.xlsx` in current directory
-- Contains 4 sheets: Arrivals, Departures, All Schedules, Summary
-- Shows progress and results in terminal
-
-### Graphical Interface
-
-The GUI provides a modern, user-friendly interface:
-
-1. **Launch**: `python ferry_gui.py`
-2. **Select timeframe**: Today's schedule or custom date range
-3. **Choose output folder**: Browse to select destination
-4. **Set filename**: Customize the Excel filename
-5. **Click "Start Scraping"**: Watch real-time progress
-
-**Features:**
-- 📅 Date picker for custom ranges
-- 📁 Folder browser for output location
-- ⚠️ File overwrite warnings
-- 📊 Real-time status updates
-- 🎨 Modern dark theme
-
-## 📊 Data Structure
-
-### FerryRow Model
-
-Each ferry schedule entry is represented as a `FerryRow` object:
-
-```python
-class FerryRow:
-    direction: FerryDirection          # "arrival" or "departure"
-    date: date                        # Trip date
-    time: time                        # Scheduled time
-    trip_id: str                      # Unique trip identifier
-    operator: str                     # Ferry operator name
-    from_port: str                    # Origin port code
-    to_port: str                      # Destination port code
-    status: str                       # Trip status
-    vessel_name: str                  # Vessel name
-    boarding_time: Optional[str]      # Boarding time
-    boarding_close_time: Optional[str] # Boarding close time
-    scheduled_departure: Optional[str] # STB (Scheduled Time of Berthing)
-    scheduled_arrival: Optional[str]   # ATB (Actual Time of Berthing)
-    estimated_departure: Optional[str] # ETB (Estimated Time of Berthing)
-    estimated_arrival: Optional[str]   # ETA (Estimated Time of Arrival)
-```
-
-### Excel Output Structure
-
-The exported Excel file contains multiple organized sheets:
+## 🏗️ How It Works
 
 ```mermaid
 graph LR
-    subgraph "Excel File Structure"
-        A[Arrivals Sheet<br/>All arrival schedules]
-        D[Departures Sheet<br/>All departure schedules]
-        C[All Schedules Sheet<br/>Combined & sorted data]
-        S[Summary Sheet<br/>Statistics by date]
-    end
+    A[You click run_ferry_scraper.bat] --> B[Application opens]
+    B --> C[You select dates and folder]
+    C --> D[Click Start Scraping]
+    D --> E[Downloads from website]
+    E --> F[Organizes data]
+    F --> G[Creates Excel file]
+    G --> H[Shows success message]
 ```
 
-## 🔧 Technical Details
+## 📁 What's in This Folder
 
-### Web Scraping Process
-
-1. **URL Construction**: Builds specific URLs for arrival/departure schedules
-2. **HTTP Requests**: Uses session with proper headers to avoid blocking
-3. **HTML Parsing**: Extracts JSON data from hidden HTML elements
-4. **Data Validation**: Validates all fields using Pydantic models
-5. **Error Handling**: Graceful handling of network and parsing errors
-
-### Key Technologies
-
-- **Web Scraping**: `requests` + `BeautifulSoup` + `selectolax`
-- **Data Validation**: `Pydantic` for type-safe models
-- **Excel Export**: `pandas` + `openpyxl` for professional formatting
-- **GUI Framework**: `customtkinter` for modern interface
-- **Date Handling**: `python-dateutil` for robust date parsing
-
-### Performance Characteristics
-
-- **Speed**: ≤20ms per page on commodity hardware
-- **Accuracy**: ≥99% data extraction accuracy
-- **Memory**: Minimal memory footprint
-- **Resilience**: Handles minor HTML structure changes
-
-## 🛠️ Development
-
-### Setup Development Environment
-
-```bash
-# Install Poetry (recommended)
-curl -sSL https://install.python-poetry.org | python3 -
-
-# Install dependencies
-poetry install
-
-# Install pre-commit hooks
-poetry run pre-commit install
+```
+ferry_scraper/
+├── 🚀 run_ferry_scraper.bat    ← **START HERE** (double-click this)
+├── 🚀 run_ferry_scraper.ps1    ← Alternative for PowerShell users
+├── 📱 ferry_gui.py             ← The main application
+├── 📋 ferry_scraper.py         ← Command-line version
+├── 📚 HOW_TO_RUN.md           ← Detailed instructions
+└── 📦 scrapling/              ← The core program files
 ```
 
-### Running Tests
+## 🔧 If Something Goes Wrong
 
-```bash
-# Run all tests
-poetry run pytest
+### "Python is not recognized"
+- Download and install Python from https://python.org
+- Make sure to check "Add Python to PATH" during installation
 
-# Run with coverage
-poetry run pytest --cov=scrapling
+### The batch file doesn't work
+- Try right-clicking `run_ferry_scraper.ps1` and select "Run with PowerShell"
+- Or open Command Prompt in this folder and type: `python ferry_gui.py`
 
-# Run specific test file
-poetry run pytest tests/test_parser.py
-```
+### Missing packages error
+- The batch file should install these automatically
+- If not, open Command Prompt and type: `pip install customtkinter tkcalendar`
 
-### Code Quality
+## 💡 Tips for Best Results
 
-```bash
-# Format code
-poetry run ruff format .
+- **Internet connection required** - The app needs to connect to the ferry website
+- **Be patient** - Large date ranges take longer to process
+- **Check the status** - The app shows real-time progress
+- **File warnings** - The app warns if you're about to overwrite an existing file
 
-# Lint code
-poetry run ruff check .
+## 🎨 Features
 
-# Type checking
-poetry run mypy scrapling/
-```
+✅ **Modern Interface** - Clean, dark theme that's easy on the eyes  
+✅ **Date Selection** - Pick today or any date range  
+✅ **Real-time Progress** - See exactly what's happening  
+✅ **File Protection** - Warnings before overwriting files  
+✅ **Excel Export** - Professional formatting with multiple sheets  
+✅ **Error Prevention** - Validates your choices before starting  
 
-## 📦 Installation
+## 📞 Need Help?
 
-### Using Poetry (Recommended)
-
-```bash
-poetry install
-```
-
-### Using Pip
-
-```bash
-pip install -e .
-```
-
-### Using Docker
-
-```bash
-docker build -t ferry-scraper .
-docker run -v $(pwd)/output:/app/output ferry-scraper
-```
-
-## 🔍 API Reference
-
-### Core Functions
-
-#### `parse_schedule_html(html, direction=None, skip_errors=False)`
-
-Parse ferry schedule HTML into a list of `FerryRow` objects.
-
-**Parameters:**
-- `html` (str): Raw HTML string from the ferry schedule page
-- `direction` (FerryDirection, optional): Ferry direction. If None, will be inferred from HTML
-- `skip_errors` (bool): If True, skip invalid rows and log errors instead of raising
-
-**Returns:**
-- `List[FerryRow]`: List of parsed ferry schedule rows
-
-#### `FerryScheduleScraper`
-
-Main scraper class for fetching ferry schedules.
-
-**Methods:**
-- `scrape_arrivals(date=None)`: Scrape arrival schedules
-- `scrape_departures(date=None)`: Scrape departure schedules  
-- `scrape_today()`: Scrape both arrivals and departures for today
-- `scrape_weekly_schedule()`: Scrape 7 days of schedules
-- `scrape_custom_range(start_date, end_date)`: Scrape custom date range
-
-#### `ExcelExporter`
-
-Export ferry schedules to Excel format.
-
-**Methods:**
-- `export_to_excel(arrivals, departures, filename)`: Export to Excel with multiple sheets
-- `export_weekly_schedule(weekly_data, filename)`: Export weekly data
-
-## 🚨 Error Handling
-
-The application includes comprehensive error handling:
-
-- **Network Errors**: Retry logic and user-friendly messages
-- **Parsing Errors**: Graceful degradation with detailed logging
-- **Validation Errors**: Skip invalid rows or raise exceptions
-- **File Errors**: Check permissions and disk space
-
-## 📈 Future Enhancements
-
-- [ ] Real-time schedule monitoring
-- [ ] Email notifications for schedule changes
-- [ ] Database storage for historical data
-- [ ] API endpoint for external integrations
-- [ ] Mobile app interface
-- [ ] Schedule change detection and alerts
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Add tests for new functionality
-5. Ensure all tests pass (`poetry run pytest`)
-6. Commit your changes (`git commit -m 'Add amazing feature'`)
-7. Push to the branch (`git push origin feature/amazing-feature`)
-8. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Singapore Cruise Centre for providing the ferry schedule data
-- The Python community for excellent libraries
-- Contributors and users who provide feedback
+If you run into any issues:
+1. Make sure you have Python installed from https://python.org
+2. Try running the batch file as Administrator (right-click → "Run as administrator")
+3. Check that you have an internet connection
+4. Look at the console window for any error messages
 
 ---
 
-**Made with ❤️ for the Singapore ferry community**
+**That's it!** Just double-click `run_ferry_scraper.bat` and you're ready to go. No technical knowledge required!
